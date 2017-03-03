@@ -1,3 +1,11 @@
+## Downloads precompiled trial version
+- [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-1.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz)
+  <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
+- [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-0.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz)
+  <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
+- [more downloads](http://nark.cc/download)
+
+- Clone dependent repositories (Must use our fork of rocksdb)
 ```
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
@@ -5,11 +13,17 @@ sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
 git clone https://github.com/mongodb/mongo.git
 git clone https://github.com/Terark/rocksdb.git
 git clone https://github.com/Terark/mongo-rocks.git
-//TODO get terark-zip-rocksdb
+```
 
+- Compile RocksDB 
+```
 cd rocksdb
 make shared_lib
-cd ../
+cd ..
+```
+
+- Compile MongoDB with mongo-rocks
+```
 mkdir -p mongo/src/mongo/db/modules/
 ln -sf $PWD/mongo-rocks mongo/src/mongo/db/modules/rocks
 
@@ -24,5 +38,4 @@ scons \
 "CPPPATH=$ROCKSDB_INC $TERARK_HOME/include" \
 "LIBPATH=$ROCKSDB_LIB $TERARK_HOME/lib" \
 --disable-warnings-as-errors mongod -j8
-
 ```
