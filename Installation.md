@@ -1,3 +1,6 @@
+
+
+
 ## Downloads precompiled trial version
 - [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-1.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz)
   <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
@@ -5,7 +8,8 @@
   <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
 - [more downloads](http://nark.cc/download)
 
-## Clone dependent repositories (Must use our fork of rocksdb)
+## Clone dependent repositories
+- Must use our fork of RocksDB
 ```
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
@@ -41,3 +45,6 @@ scons \
 "LIBPATH=$ROCKSDB_LIB $TERARK_HOME/lib" \
 --disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
 ```
+
+## 参数表
+输入 --help 查看详细
