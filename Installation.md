@@ -36,7 +36,8 @@ export TERARK_HOME=$PWD/terark-zip-rocksdb
 cd mongo
 
 scons \
+"LINKFLAGS=-Wl,-rpath-link=$TERARK_HOME/lib" \
 "CPPPATH=$ROCKSDB_INC $TERARK_HOME/include" \
 "LIBPATH=$ROCKSDB_LIB $TERARK_HOME/lib" \
---disable-warnings-as-errors mongod -j8
+--disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
 ```
