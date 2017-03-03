@@ -5,7 +5,7 @@
   <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
 - [more downloads](http://nark.cc/download)
 
-- Clone dependent repositories (Must use our fork of rocksdb)
+## Clone dependent repositories (Must use our fork of rocksdb)
 ```
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
@@ -15,14 +15,14 @@ git clone https://github.com/Terark/rocksdb.git
 git clone https://github.com/Terark/mongo-rocks.git
 ```
 
-- Compile RocksDB 
+## Compile RocksDB 
 ```
 cd rocksdb
 make shared_lib
 cd ..
 ```
 
-- Compile MongoDB with mongo-rocks
+## Compile MongoDB with mongo-rocks
 ```
 mkdir -p mongo/src/mongo/db/modules/
 ln -sf $PWD/mongo-rocks mongo/src/mongo/db/modules/rocks
