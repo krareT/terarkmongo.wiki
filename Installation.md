@@ -15,7 +15,8 @@ git clone https://github.com/Terark/rocksdb.git
 git clone https://github.com/Terark/mongo-rocks.git
 ```
 
-## Compile RocksDB 
+## Compile RocksDB
+- Better shared_lib, if static_lib, need -fPIC
 ```
 cd rocksdb
 make shared_lib
