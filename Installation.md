@@ -5,6 +5,7 @@
 
 | command | common |
 | ------- | ------ |
+| terarkEnable | Enable terarkdb otherwise use RocksDB official version. default=true |
 | rocksdbCacheSizeGB | maximum amount of memory to allocate for cache; defaults to 30%% of physical RAM |
 | rocksdbCompression | block compression algorithm for collection data \[none\|snappy\|zlib\|lz4\|lz4hc\]. default=snappy |
 | rocksdbMaxWriteMBPerSec | Maximum speed that RocksDB will write to storage. Reducing this can help reduce read latency spikes during compactions. However, reducing this below a certain point might slow down writes. Defaults to 1GB/sec. default=1024 |
