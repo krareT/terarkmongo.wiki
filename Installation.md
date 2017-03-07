@@ -6,11 +6,6 @@
 | command | common |
 | ------- | ------ |
 | terarkEnable | Enable terarkdb otherwise use RocksDB official version. default=true |
-| rocksdbCacheSizeGB | maximum amount of memory to allocate for cache; defaults to 30%% of physical RAM |
-| rocksdbCompression | block compression algorithm for collection data \[none\|snappy\|zlib\|lz4\|lz4hc\]. default=snappy |
-| rocksdbMaxWriteMBPerSec | Maximum speed that RocksDB will write to storage. Reducing this can help reduce read latency spikes during compactions. However, reducing this below a certain point might slow down writes. Defaults to 1GB/sec. default=1024 |
-| rocksdbCounters | If true, we will turn on RocksDB's advanced counters. default=1 |
-| rocksdbSingleDeleteIndex | This is still experimental. Use this only if you know what you're doing. default=0 |
 | rocksdbTargetFileSizeMultiplier | Rocksdb target file size multiplier. default=5 |
 | rocksdbNumLevels | Rocksdb max level number. default=7 |
 | rocksdbTargetFileSizeBase | Rocksdb target file size base. default=536870912 (512M) |
