@@ -1,12 +1,25 @@
+## Downloads test version
+- [mongod.bz2](http://nark.cc/download/mongod.bz2)
 
+## Command line options
 
+| command | common |
+| ------- | ------ |
+| rocksdbCacheSizeGB | maximum amount of memory to allocate for cache; defaults to 30%% of physical RAM |
+| rocksdbCompression | block compression algorithm for collection data \[none\|snappy\|zlib\|lz4\|lz4hc\]. default=snappy |
+| rocksdbMaxWriteMBPerSec | Maximum speed that RocksDB will write to storage. Reducing this can help reduce read latency spikes during compactions. However, reducing this below a certain point might slow down writes. Defaults to 1GB/sec. default=1024 |
+| rocksdbCounters | If true, we will turn on RocksDB's advanced counters. default=1 |
+| rocksdbSingleDeleteIndex | This is still experimental. Use this only if you know what you're doing. default=0 |
+| rocksdbTargetFileSizeMultiplier | Rocksdb target file size multiplier. default=5 |
+| rocksdbNumLevels | Rocksdb max level number. default=7 |
+| rocksdbTargetFileSizeBase | Rocksdb target file size base. default=536870912 (512M) |
+| terarkChecksumLevel | Case 0, check sum nothing. case 1, check sum meta data and index, check on file load. case 2, check sum all data, not check on file load, check on record read. case 3, check sum all data with one checksum value, not checksum each record, if checksum doesn't match, load will fail. default=1 |
+| terarkZipMinLevel | When value < 0, only last level uses terarkZip. This is equivalent to when terarkZipMinLevel == num_levels-1. In other scenarios , use terarkZip when curlevel >= terarkZipMinLevel. This includes two special cases: (1) when value == 0, all levels use terarkZip; (2) when value >= num levels, all levels use fallback TableFactory. It shown that terarkZipMinLevel = 0 is the best choice. If mixed with rocksdb's native SST, those SSTs may use too much memory & SSD, which degrades the performance. default=0 |
+| terarkLocalTempDir | TerarkZipTable needs to create temp files during compression. default=/tmp |
+| terarkSoftMemLimit | Zip working memory soft limit. default=17179869184(16G) |
+| terarkHardMemLimit | Zip working memory hard limit. default=34359738368(32G) |
 
-## Downloads precompiled trial version
-- [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-1.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz)
-  <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-0.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz)
-  <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
-- [more downloads](http://nark.cc/download)
+===
 
 ## Clone dependent repositories
 - Must use our fork of RocksDB
@@ -46,8 +59,7 @@ scons \
 --disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
 ```
 
-## 参数表
-- 查看详细配置
+## Prams
 ```
 ./mongod --help
 ```
