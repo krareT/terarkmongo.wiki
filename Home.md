@@ -7,8 +7,11 @@ Mongo on TerarkDB uses TerarkDB as its storage engine to empower existing MongoD
 
 
 ## Try Mongo on TerarkDB
-- [[Binary Installation|Install From Binary Package]]
+- [[Binary Installation|Install From Binary]]
   - You can download our compiled packages, install it on your own machine.
+- [[Compile From Source Code]]
+  - gcc 5.3+ is required for now
+
 
 ## Contacts
 - [Terark.com](http://www.terark.com)
