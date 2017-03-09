@@ -1,6 +1,6 @@
 - [[Home]]
 - Installations
-  - Binary Installation
-  - Compile From Source
+  - [[Binary Installation]]
+  - [[Compile From Source]]
 - Developer's Guide
-- FAQ
+- [[FAQ]]
