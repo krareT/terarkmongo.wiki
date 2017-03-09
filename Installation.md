@@ -1,5 +1,3 @@
-## Downloads test version
-- [mongod.bz2](http://nark.cc/download/mongod.bz2)
 
 ## Command line options
 
