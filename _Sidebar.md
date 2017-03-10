@@ -1,6 +1,7 @@
 - [[Home]]
 - Installations
   - [[Binary Installation]]
-  - [[Compile From Source]]
+  - Compile From Source
 - Developer's Guide
+- [[Command Line Options]]
 - [[FAQ]]
