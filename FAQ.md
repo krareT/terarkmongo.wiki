@@ -6,4 +6,6 @@ See [Try-TerarkDB-With-Minimal-Effort](https://github.com/Terark/terarkdb/wiki/T
 ## Does Mongo on TerarkDB supports all features of the official MongoDB ?
 Yes, it supports all the features.
 
+Mongo on TerarkDB uses [MongoRocks](https://github.com/mongodb-partners/mongo-rocks/wiki) as the adapter layer.
+
 You don't need to change any code of your application, Mongo on TerarkDB only replaces the storage engine layer of official MongoDB.
