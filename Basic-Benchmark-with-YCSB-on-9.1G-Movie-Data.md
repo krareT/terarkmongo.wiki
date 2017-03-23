@@ -1,10 +1,8 @@
-- [中文](#Chinese)
-- [English](#English)
-
-### [Table of Contents](id:English)
+### Table of Contents
+Working on English version...
 
 
-### [目录](id:Chinese)
+### 目录](id:Chinese
 - 1.前言
 - 2.测试方式
   - 2.1.硬件配置
