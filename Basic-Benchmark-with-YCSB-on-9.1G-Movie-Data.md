@@ -1,4 +1,10 @@
-### 目录
+- [中文](#Chinese)
+- [English](#English)
+
+### [Table of Contents](id:English)
+
+
+### [目录](id:Chinese)
 - 1.前言
 - 2.测试方式
   - 2.1.硬件配置
