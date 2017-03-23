@@ -3,5 +3,7 @@
   - [[Binary Installation]]
   - Compile From Source
 - Developer's Guide
+- [[Benchmark]]
+  - [[Basic Benchmark with YCSB on 9.1G Movie Data]]
 - [[Command Line Options]]
 - [[FAQ]]
