@@ -1,8 +1,11 @@
 ### Table of Contents
 Working on English version...
 
+<br/>
+<br/>
+<br/>
 
-### 目录](id:Chinese
+### 目录
 - 1.前言
 - 2.测试方式
   - 2.1.硬件配置
