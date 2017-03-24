@@ -21,7 +21,7 @@ Working on English version...
 - [TerarkDB](https://github.com/Terark/terark-zip-table) 是我们替换了 RocksDB 的 SST (Static Sorted Table) 后的产品
 - [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) 是 Facebook 官方适配 RocksDB 作为 MongoDB 存储引擎的产品
 - [Mongo-Terocks](https://github.com/Terark/mongo-rocks) 指使用 TerarkDB 的 Mongo-Rocks
-- [MongoDB](https://github.com/mongodb/mongo) 版本为[该时间master最新版](https://github.com/mongodb/mongo/tree/df3ca24457ea3842ec8524d6b196027dbdbc52f5)
+- [MongoDB](https://github.com/mongodb/mongo) 版本为[3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
 
 ### 2.测试方式
 - 测试工具
@@ -54,12 +54,9 @@ Working on English version...
 ### 4.读性能
 我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。需要注意的是，除了数据远小于内存，其它的的读测试均是**均匀分布**与**齐普夫分布**测试。
 
-- 内存受限情况，我们使用 cgroups 达成
+- 内存受限情况，我们使用虚拟机达成
 - 其中 RocksDB 开启 allow_mmap_reads 选项，BlockSize 为 4k
-- WiredTiger 使用默认配置选项
-- TerarkDB 使用默认配置选项
-- RocksDB 与 TerarkDB 测试客户端均在本机启动
-- WiredTiger 使用文件IO接口读取文件，cgroups 无法限制系统缓存，所以使用内核参数限制内存，此时测试客户端运行在内网其它服务器
+- WiredTiger 与 TerarkDB 使用默认配置选项
 
 #### 4.1.数据远小于内存（内存64GB）
 - 以下为**数据压缩后大小**与**内存占用**：
