@@ -21,7 +21,7 @@ Working on English version...
 - [TerarkDB](https://github.com/Terark/terark-zip-table) 是我们替换了 RocksDB 的 SST (Static Sorted Table) 后的产品
 - [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) 是 Facebook 官方适配 RocksDB 作为 MongoDB 存储引擎的产品
 - [Mongo-Terocks](https://github.com/Terark/mongo-rocks) 指使用 TerarkDB 的 Mongo-Rocks
-- [MongoDB](https://github.com/mongodb/mongo) 版本为[3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
+- [MongoDB](https://github.com/mongodb/mongo) 版本为 [r3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
 
 ### 2.测试方式
 - 测试工具
