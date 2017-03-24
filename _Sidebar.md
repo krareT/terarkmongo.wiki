@@ -4,6 +4,6 @@
   - Compile From Source
 - Developer's Guide
 - [[Benchmark]]
-  - [YCSB on 9.1G Movie Data](Basic Benchmark with YCSB on 9.1G Movie Data)
+  - [[YCSB on 9.1G Movie Data]]
 - [[Command Line Options]]
 - [[FAQ]]
