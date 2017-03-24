@@ -92,6 +92,7 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 <br/>
 <br/>
 
+[English](#english)
 ## 中文版
 ### 目录
 - 1.前言
