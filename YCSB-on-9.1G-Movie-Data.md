@@ -13,9 +13,9 @@
   - 4.4.Data Much Larger than Memory（Memory 2GB）
 
 ### 1.Introduction
-We've embedded TerarkDB into MongoDB's community distribution，and will keep publishing benchmark reports.
+We've embedded TerarkDB into MongoDB's community distribution as storage engine，and will keep publishing benchmark reports in the future.
 - [TerarkDB](https://github.com/Terark/terark-zip-table) is a storage engine that uses RocksDB with our own `SST (Static Sorted Table)`
-- [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) is a MongoDB adapter that uses RocksDB as a storage engine under MongoDB.
+- [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) is a MongoDB adapter that can uses RocksDB as a storage engine under MongoDB.
 - [Mongo-Terocks](https://github.com/Terark/mongo-rocks) is a modified `Mongo-Rocks` that uses `TerarkDB`.
 - [MongoDB](https://github.com/mongodb/mongo)'s version is [r3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
 
