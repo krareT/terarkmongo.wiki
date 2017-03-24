@@ -11,27 +11,27 @@
   - 4.4.Data Much Larger than Memory（Memory 2GB）
 
 ### 1.Introduction
-我们将 TerarkDB 集成到了 MongoDB 社区版中，后续我们会逐步发布性能测试报告。
-- [TerarkDB](https://github.com/Terark/terark-zip-table) 是我们替换了 RocksDB 的 SST (Static Sorted Table) 后的产品
-- [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) 是 Facebook 官方适配 RocksDB 作为 MongoDB 存储引擎的产品
-- [Mongo-Terocks](https://github.com/Terark/mongo-rocks) 指使用 TerarkDB 的 Mongo-Rocks
-- [MongoDB](https://github.com/mongodb/mongo) 版本为 [r3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
+We've embedded TerarkDB into MongoDB's community distribution，and will keep publishing benchmark reports.
+- [TerarkDB](https://github.com/Terark/terark-zip-table) is a storage engine that uses RocksDB with our own `SST (Static Sorted Table)`
+- [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks) is a MongoDB adapter that uses RocksDB as a storage engine under MongoDB.
+- [Mongo-Terocks](https://github.com/Terark/mongo-rocks) is a modified `Mongo-Rocks` that uses `TerarkDB`.
+- [MongoDB](https://github.com/mongodb/mongo)'s version is [r3.5.4](https://github.com/mongodb/mongo/tree/r3.5.4)
 
 ### 2.Test Method
 - Test Tool
   - YCSB([https://github.com/Terark/YCSB-mongo](https://github.com/Terark/YCSB-mongo))
 - Test Dataset
-  - 由于YCSB的数据都是纯随机字符串生成的，离用户的真实场景相差较大，我们采用了[Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html)数据进行测试
+  - Since YCSB's data is generated from random strings, too far away from real world scenarios, so we use [Amazon movie data (~8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) as our test dataset.
 - Test Dataset Detail
-  - 约为9.1GB
-  - 约800万条数据
-  - 平均每条数据大约1KB
+  - About 9.1GB
+  - About 8 millions records
+  - About 1KB each record
 - Storage Engines
   - MongoDB's default storage engine WiredTiger
   - Facebook's [Mongo-Rocks](https://github.com/mongodb-partners/mongo-rocks)
   - Terark's [Mongo-Terocks](https://github.com/Terark/mongo-rocks)
-- 读性能测试均是**均匀分布**与**齐普夫(Zipf)分布**测试
-- 这里测量了读95/99分位延迟数据
+- Read testing is under `Uniform Distribution` and `Zipf Distribution`
+- We've tested 95/99 percentile latency of reading
 
 #### 2.1.Hardware
 - Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
@@ -65,24 +65,24 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 ![read_latency_unlimied.png](images/ycsb-on-mongo/read_latency_unlimied.png)
 
 #### 4.2.Data Smaller than Memory（Memory 8GB）
-- 此种情况下内存比数据略大，设置数据库专用缓存(缓存解压后的数据) 4G 
-   - （Wiredtiger 和 RocksDB 官方均推荐配置该缓存占物理内存一半）
-- TerarkDB 需要的内存只有 2.84G，远小于8G，不影响性能
-- 读95/99分位延迟数据为均匀分布测试结果
+- Under this scenario, data is a little smaller than memory, we set database cache 4G(to cache de-compressed data).
+   - （Wiredtiger and RocksDB both recommend use half of the physical memory as cache）.
+- TerarkDB only needs 2.84G memory，much smaller than 8G, read performance is not effected.
+- 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_8g.png](images/ycsb-on-mongo/read_qps_8g.png)
 ![read_latency_8g.png](images/ycsb-on-mongo/read_latency_8g.png)
 
 #### 4.3.Data Lager than Memory（Memory 4GB）
-- 此种情况下内存比数据略大，设置缓存2G
-- TerarkDB 需要的内存只有 2.84G，远小于4G，不影响性能
-- 读95/99分位延迟数据为均匀分布测试结果
+- Data is a little larger than memory, we set the database cache to 2G
+- TerarkDB only needs 2.84G memory，much smaller than 4G, so TerarkDB is not effected.
+- 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_4g.png](images/ycsb-on-mongo/read_qps_4g.png)
 ![read_latency_4g.png](images/ycsb-on-mongo/read_latency_4g.png)
 
 #### 4.4.Data Much Lager than Memory（Memory 2GB）
-- 此种情况下所有存储引擎都达不到需要的内存
-- 瓶颈在于文件IO，所有引擎的速度严重下降
-- 读95/99分位延迟数据为均匀分布测试结果
+- All engines don't have enough memory and will be effected
+- Bottomneck is file system IO, all engines' performance drop down rapidly
+- 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_2g.png](images/ycsb-on-mongo/read_qps_2g.png)
 ![read_latency_2g.png](images/ycsb-on-mongo/read_latency_2g.png)
 
