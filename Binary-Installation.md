@@ -1,9 +1,21 @@
 ## 1. Introduction
+Mongo on TerarkDB is a MongoDB distribution that uses TerarkDB as its storage engine via MongoRocks.
 
-## 2.Download
-You can find our latest binary packages here:
+You need to follow the steps below to use Mongo on TerarkDB.
 
-- [Mongo on RocksDB](http://terark.com/download/mongo_rocksdb/latest)
+- Download our TerarkDB Dynamic Library
+- Setup several environments
+- Start MongoDB and have fun
 
-## 3.Installation
-The install process is exactly same as official MongoDB. Beside the installation, we provide more [[command line options | Command Line Options]].
+## 2. Download and Install Mongo on RocksDB
+We have changed a little of Mongo on RocksDB, you can compile it yourself or you can download our compiled packages: [Mongo on RocksDB](http://terark.com/download/mongo_rocksdb/latest)
+
+After downloading, you can install it exactly same as you install official MongoDB.
+
+## 3. Download TerarkDB
+Mongo on RocksDB works as the same as official MongoDB if you don't enable TerarkDB.
+
+But if you want to experience TerarkDB's great improvements, you need to download TerarkDB's dynamic library and setup several environment variables:
+
+## 4. More Commands
+Besides the installation, we provide more [[command line options | Command Line Options]].
