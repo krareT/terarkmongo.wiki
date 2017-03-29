@@ -15,9 +15,14 @@ After downloading, you can install it exactly same as you install official Mongo
 ## 3. Download TerarkDB
 Mongo on RocksDB works as the same as official MongoDB if you don't enable TerarkDB.
 
-But if you want to experience TerarkDB's great improvements, you need to download TerarkDB's dynamic library and setup several environment variables:
+But if you want to experience TerarkDB's great improvements, you need to download [TerarkDB's Dynamic Library](http://www.terark.com/download/terarkdb/latest) and put it into your library load path:
+
+    export LD_LIBRARY_PATH={terarkdb_lib_dir}
+
+Before start MongoDB you should enable TerarkDB by this environment variable:
 
     sudo env TerarkZipTable_localTempDir=$PWD/terark-tempdir
+
 
 ## 4. More Commands
 Besides the installation, we provide more [[command line options | Command Line Options]]
