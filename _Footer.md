@@ -1,1 +1,2 @@
-[Terark.com](http://www.terark.com)
+- [Terark.com](http://www.terark.com)
+- contact@terark.com
