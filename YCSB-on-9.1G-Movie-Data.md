@@ -93,7 +93,7 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 <br/>
 <br/>
 
-<div id="chinese-label"><div>
+<div id="chinese-label">&nbsp;<div>
 
 <a href="#english-label">English</a>
 
