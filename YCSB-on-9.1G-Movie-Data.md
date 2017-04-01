@@ -1,7 +1,3 @@
-<script type="text/javascript">
-alert("test")
-</script>
-
 <div id="english-label"></div>
 <a href="#chinese-label">中文版</a>
 
