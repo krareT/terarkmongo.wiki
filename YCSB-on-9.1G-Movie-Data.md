@@ -1,4 +1,5 @@
-[中文版](#中文版)
+<div id="english-label"></div>
+<a href="#chinese-label">中文版</a>
 
 ## English
 ### Table of Contents
@@ -92,7 +93,10 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 <br/>
 <br/>
 
-[English](#english)
+<div id="chinese-label"><div>
+
+<a href="#english-label">English</a>
+
 ## 中文版
 ### 目录
 - 1.前言
