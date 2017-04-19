@@ -54,22 +54,22 @@ scons \
 to build MongoDB client
 
 ## Check whether TerarkDB works
-In another terminal, run
+**1. Run MongoDB client**
+In another terminal, execute mongo shell:
 ```bash
 cd /path/to/mongo
 ./mongo
 ```
-to execute MongoDB client. Then run
+
+**2. Check whether TerarkDB is in using**
+In mongo shell， execute:
 ```
 db.serverStatus().rocksdb["table-name"]
 ```
-to check out whether TerarkDB works. If returns
-```
-TerarkZipTable
-```
-it means TerarkDB works.
-In additional, you can run
+If it returns `TerarkZipTable`, it means TerarkDB is in using.
+
+**3. More details**
+You can view more info about TerarkDB, execute:
 ```
 db.serverStatus().rocksdb["table-options"]
 ```
-to check the TerarkZipTable options
