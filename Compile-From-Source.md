@@ -54,6 +54,7 @@ to build MongoDB client
 
 ## Check whether TerarkDB works
 **1. Run MongoDB client**
+
 In another terminal, execute mongo shell:
 ```bash
 cd /path/to/mongo
@@ -61,6 +62,7 @@ cd /path/to/mongo
 ```
 
 **2. Check whether TerarkDB is in using**
+
 In mongo shell， execute:
 ```javascript
 db.serverStatus().rocksdb["table-name"]
@@ -68,6 +70,7 @@ db.serverStatus().rocksdb["table-name"]
 If it returns `TerarkZipTable`, it means TerarkDB is in using.
 
 **3. More details**
+
 You can view more info about TerarkDB, execute:
 ```javascript
 db.serverStatus().rocksdb["table-options"]
