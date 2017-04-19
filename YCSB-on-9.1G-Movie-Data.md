@@ -67,23 +67,23 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 ![read_latency_unlimied.png](images/ycsb-on-mongo/read_latency_unlimied.png)
 
 #### 4.2.Data Smaller than Memory（Memory 8GB）
-- Under this scenario, data is a little smaller than memory, we set database cache 4G(to cache de-compressed data).
+- Under this scenario, data is a little smaller than memory, we set database cache 4G (to cache de-compressed data).
    - （Wiredtiger and RocksDB both recommend use half of the physical memory as cache）.
-- TerarkDB only needs 2.84G memory，much smaller than 8G, read performance is not effected.
+- TerarkDB only needs 2.84G memory，much smaller than 8G, read performance is not affected.
 - 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_8g.png](images/ycsb-on-mongo/read_qps_8g.png)
 ![read_latency_8g.png](images/ycsb-on-mongo/read_latency_8g.png)
 
 #### 4.3.Data Lager than Memory（Memory 4GB）
 - Data is a little larger than memory, we set the database cache to 2G
-- TerarkDB only needs 2.84G memory，much smaller than 4G, so TerarkDB is not effected.
+- TerarkDB only needs 2.84G memory，much smaller than 4G, so TerarkDB is not affected.
 - 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_4g.png](images/ycsb-on-mongo/read_qps_4g.png)
 ![read_latency_4g.png](images/ycsb-on-mongo/read_latency_4g.png)
 
 #### 4.4.Data Much Lager than Memory（Memory 2GB）
-- All engines don't have enough memory and will be effected
-- Bottomneck is file system IO, all engines' performance drop down rapidly
+- All engines don't have enough memory and will be affected
+- Bottleneck is file system IO, all engines' performance drop down rapidly
 - 95/99 percentile latency of reading is under `Uniform Distribution`
 ![read_qps_2g.png](images/ycsb-on-mongo/read_qps_2g.png)
 ![read_latency_2g.png](images/ycsb-on-mongo/read_latency_2g.png)
