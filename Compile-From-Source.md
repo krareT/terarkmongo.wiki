@@ -44,6 +44,7 @@ env LD_PRELOAD=libterark-zip-rocksdb-r.so \
 ```
 
 ## Params
-```
-./mongod --help
+```bash
+env LD_PRELOAD=libterark-zip-rocksdb-r.so \
+	./mongod --storageEngine rocksdb
 ```
