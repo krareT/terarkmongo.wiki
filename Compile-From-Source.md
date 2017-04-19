@@ -44,12 +44,14 @@ env LD_PRELOAD=libterark-zip-rocksdb-r.so \
 ```
 
 ## Compile MongoDB client
+In directory `/path/to/mongo`, run
 ```bash
 scons \
   "CPPPATH=$ROCKSDB_INC" \
   "LIBPATH=$ROCKSDB_LIB" \
   --disable-warnings-as-errors mongo -j8 -Q VERBOSE=1
 ```
+to build MongoDB client
 
 ## Check whether TerarkDB works
 In another terminal, run
