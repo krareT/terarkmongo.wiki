@@ -12,7 +12,7 @@ git submodule update --recursive
 
 ## Compile RocksDB
 - Better shared_lib, if static_lib, need -fPIC
-```
+```bash
 cd mongo-on-terarkdb/rocksdb
 make shared_lib DEBUG_LEVEL=0
 ```
