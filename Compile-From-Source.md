@@ -66,4 +66,8 @@ to check out whether TerarkDB works. If returns
 TerarkZipTable
 ```
 it means TerarkDB works.
-In additional, you can run `db.serverStatus().rocksdb["table-options"]` to check the TerarkZipTable options
+In additional, you can run
+```
+db.serverStatus().rocksdb["table-options"]
+```
+to check the TerarkZipTable options
