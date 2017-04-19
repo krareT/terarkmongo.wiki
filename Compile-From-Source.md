@@ -61,7 +61,9 @@ to execute MongoDB client. Then run
 ```
 db.serverStatus().rocksdb["table-name"]
 ```
-to check out whether TerarkDB works. And if returns
-`TerarkZipTable`
+to check out whether TerarkDB works. If returns
+```
+TerarkZipTable
+```
 it means TerarkDB works.
 In additional, you can run `db.serverStatus().rocksdb["table-options"]` to check the TerarkZipTable options
