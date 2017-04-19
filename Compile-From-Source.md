@@ -17,11 +17,7 @@ cd mongo-on-terarkdb/rocksdb
 make shared_lib
 ```
 ## Download Dependencies
-Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it, then run 
-```
-export TERARK_HOME=path/to/terark-package/terark_zip_table
-```
-to export TERARK_HOME to enviroment variables in order to add terark library when compile. 
+Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it to `path/to/terark-package/terark_zip_table`
 
 ## Compile MongoDB with mongo-rocks
 ```
@@ -29,13 +25,13 @@ cd mongo-on-terark
 mkdir -p /path/to/mongo/src/mongo/db/modules/
 ln -sf $PWD/mongo-rocks mongo/src/mongo/db/modules/rocks
 
-export ROCKSDB_INC=$PWD/rocksdb/include
-export ROCKSDB_LIB=$PWD/rocksdb
+ROCKSDB_INC=$PWD/rocksdb/include
+ROCKSDB_LIB=$PWD/rocksdb
+LD_PRELOAD=path/to/terark-package/terark_zip_table:$LD_PRELOAD
 
 cd mongo
 
 scons \
-"LINKFLAGS=-Wl,-rpath-link=$TERARK_HOME/lib" \
 "CPPPATH=$ROCKSDB_INC" \
 "LIBPATH=$ROCKSDB_LIB" \
 --disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
