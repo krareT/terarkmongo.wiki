@@ -57,7 +57,7 @@ In another terminal, run
 cd /path/to/mongo
 ./mongo
 ```
-to execute MongoDB client. And run:
+to execute MongoDB client. Then run
 ```
 db.serverStatus().rocksdb["table-name"]
 ```
