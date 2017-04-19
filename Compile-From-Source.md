@@ -43,7 +43,22 @@ env LD_PRELOAD=libterark-zip-rocksdb-r.so \
 
 ```
 
-## Params
+## Compile MongoDB client
 ```bash
-./mongod --help
+scons \
+  "CPPPATH=$ROCKSDB_INC" \
+  "LIBPATH=$ROCKSDB_LIB" \
+  --disable-warnings-as-errors mongo -j8 -Q VERBOSE=1
 ```
+
+## Check whether TerarkDB is used
+In another terminal, run
+```bash
+cd /path/to/mongo
+./mongo
+```
+to execute MongoDB client. And run:
+```
+db.serverStatus().rocksdb["table-name"]
+```
+to check out whether TerarkDB is used, if returns `TerarkZipTable`.
