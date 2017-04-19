@@ -37,7 +37,7 @@ scons \
 --disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
 ```
 
-## Prams
+## Params
 ```
 ./mongod --help
 ```
