@@ -51,7 +51,7 @@ scons \
   --disable-warnings-as-errors mongo -j8 -Q VERBOSE=1
 ```
 
-## Check whether TerarkDB is used
+## Check whether TerarkDB works
 In another terminal, run
 ```bash
 cd /path/to/mongo
@@ -61,4 +61,7 @@ to execute MongoDB client. Then run
 ```
 db.serverStatus().rocksdb["table-name"]
 ```
-to check out whether TerarkDB is used, if returns `TerarkZipTable`.
+to check out whether TerarkDB works. And if returns
+`TerarkZipTable`
+it means TerarkDB works.
+In additional, you can run `db.serverStatus().rocksdb["table-options"]` to check the TerarkZipTable options
