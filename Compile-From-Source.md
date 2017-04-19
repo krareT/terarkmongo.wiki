@@ -17,8 +17,7 @@ cd mongo-on-terarkdb/rocksdb
 make shared_lib
 ```
 ## Download Dependencies
-Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it
-Then run 
+Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it, then run 
 ```
 export TERARK_HOME=path/to/terark-package/terark_zip_table
 ```
