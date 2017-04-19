@@ -40,7 +40,6 @@ export LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH
 
 env LD_PRELOAD=libterark-zip-rocksdb-r.so \
 	./mongod --storageEngine rocksdb
-
 ```
 
 ## Compile MongoDB client
@@ -63,13 +62,13 @@ cd /path/to/mongo
 
 **2. Check whether TerarkDB is in using**
 In mongo shell， execute:
-```
+```javascript
 db.serverStatus().rocksdb["table-name"]
 ```
 If it returns `TerarkZipTable`, it means TerarkDB is in using.
 
 **3. More details**
 You can view more info about TerarkDB, execute:
-```
+```javascript
 db.serverStatus().rocksdb["table-options"]
 ```
