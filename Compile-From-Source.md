@@ -1,7 +1,7 @@
 # Compile from Source
 ## Clone dependent repositories
 - Must use our fork of RocksDB
-```
+```bash
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
 git clone https://github.com/Terark/mongo-on-terarkdb.git
@@ -20,7 +20,7 @@ make shared_lib DEBUG_LEVEL=0
 Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it to `path/to/terark-package/terark_zip_table`
 
 ## Compile MongoDB with mongo-rocks
-```
+```bash
 cd mongo-on-terark
 mkdir -p /path/to/mongo/src/mongo/db/modules/
 ln -sf $PWD/mongo-rocks mongo/src/mongo/db/modules/rocks
