@@ -16,6 +16,13 @@ git submodule update --recursive
 cd mongo-on-terarkdb/rocksdb
 make shared_lib
 ```
+## Download Dependencies
+Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it
+Then run 
+```
+export TERARK_HOME=path/to/terark-package/terark_zip_table
+```
+to export TERARK_HOME to enviroment variables in order to add terark library when compile. 
 
 ## Compile MongoDB with mongo-rocks
 ```
