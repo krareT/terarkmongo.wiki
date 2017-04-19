@@ -14,7 +14,7 @@ git submodule update --recursive
 - Better shared_lib, if static_lib, need -fPIC
 ```
 cd mongo-on-terarkdb/rocksdb
-make shared_lib
+make shared_lib DEBUG_LEVEL=0
 ```
 ## Download Dependencies
 Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it to `path/to/terark-package/terark_zip_table`
@@ -27,14 +27,20 @@ ln -sf $PWD/mongo-rocks mongo/src/mongo/db/modules/rocks
 
 ROCKSDB_INC=$PWD/rocksdb/include
 ROCKSDB_LIB=$PWD/rocksdb
-LD_PRELOAD=path/to/terark-package/terark_zip_table:$LD_PRELOAD
 
 cd mongo
 
 scons \
-"CPPPATH=$ROCKSDB_INC" \
-"LIBPATH=$ROCKSDB_LIB" \
---disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
+  "CPPPATH=$ROCKSDB_INC" \
+  "LIBPATH=$ROCKSDB_LIB" \
+  --disable-warnings-as-errors mongod -j8 -Q VERBOSE=1
+
+export LD_LIBRARY_PATH=/path/to/rocksdb:$LD_LIBRARY_PATH # for librocksdb.so
+export LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH
+
+env LD_PRELOAD=libterark-zip-rocksdb-r.so \
+	./mongod --storageEngine rocksdb
+
 ```
 
 ## Params
