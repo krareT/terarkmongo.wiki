@@ -63,7 +63,7 @@ cd /path/to/mongo
 
 **2. Check whether TerarkDB is in using**
 
-In mongo shell， execute:
+In mongo shell, execute:
 ```javascript
 db.serverStatus().rocksdb["table-name"]
 ```
