@@ -4,8 +4,6 @@
 ```
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
-
-git clone https://github.com/mongodb/mongo.git
 git clone https://github.com/Terark/mongo-on-terarkdb.git
 cd mongo-on-terarkdb
 git submodule init
