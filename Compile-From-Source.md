@@ -17,7 +17,7 @@ cd mongo-on-terarkdb/rocksdb
 make shared_lib DEBUG_LEVEL=0
 ```
 ## Download Dependencies
-Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it to `path/to/terark-package/terark_zip_table`
+Download [dependencies package](https://github.com/Terark/terarkdb/wiki/Try-TerarkDB-With-Minimal-Effort#32-download-dependencies) and unzip it to `/path/to/terark-zip-rocksdb`
 
 ## Compile MongoDB with mongo-rocks
 ```bash
