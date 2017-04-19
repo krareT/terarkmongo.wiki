@@ -9,7 +9,7 @@ Mongo on TerarkDB uses TerarkDB as its storage engine to empower existing MongoD
 ## Try Mongo on TerarkDB
 - [[Binary Installation]]
   - You can download our compiled packages, install it on your own machine.
-- Compile From Source(TODO)
+- [[Compile From Source]]
 
 
 ## Contacts
