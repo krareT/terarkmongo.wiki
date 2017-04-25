@@ -15,13 +15,15 @@ Mongo on TerarkDB uses TerarkDB as its storage engine to empower existing MongoD
   - You can download our compiled packages, install it on your own machine.
 - [[Compile From Source]]
 
-
-## Contacts
-- [Terark.com](http://www.terark.com)
-- contact@terark.com
-
+<br/>
+<br/>
+<br/>
 
 ## 中文
+
+**注意: 在未授权的情况下， `libterark-zip-rocksdb` 会在一个月后过期, 请不要在生产环境使用. 如果您期望在生产环境下使用，请联系我们获取商业授权。**
+
+
 ## 产品介绍
 
 - Mongo-Rocks 基于 Facebook RocksDB 的存储引擎封装层，使用了该引擎的 MongoDB 占用空间更小、性能更高。
