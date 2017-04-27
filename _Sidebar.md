@@ -3,6 +3,7 @@
   - [[Binary Installation]]
   - [[Compile From Source]]
 - Developer's Guide
+- [[YCSB test on Mongo on TerarkDB]]
 - [[Benchmark]]
   - [[YCSB on 9.1G Movie Data]]
 - [[Command Line Options]]
