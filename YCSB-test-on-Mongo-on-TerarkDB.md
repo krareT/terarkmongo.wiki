@@ -6,9 +6,11 @@
 ```bash
 cd /path/to/mongod
 mkdir -p localTempDir
-export LD_LIBRARY_PATH=/path/to/rocksdb # librocksdb.so lies here
-env LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH \
-    LD_PRELOAD=libterark-zip-rocksdb-r.so         \
+
+# for librocksdb.so and libterark-zip-rocksdb-r.so ...
+export LD_LIBRARY_PATH=/path/to/rocksdb:/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH
+
+env LD_PRELOAD=libterark-zip-rocksdb-r.so         \
     TerarkZipTable_localTempDir=$PWD/localTempDir \
     TerarkZipTable_indexNestLevel=2               \
     TerarkZipTable_indexCacheRatio=0.005          \
@@ -35,9 +37,9 @@ db.createCollection("usertable")
 ```
 
 ### 3. 下载、处理测试所需数据
-我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movie.txt
+我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
 
-使用以下命令处理下载下来的 movie.txt，将列名中的 / 去掉：
+使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
 ```bash
 sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
 ```
