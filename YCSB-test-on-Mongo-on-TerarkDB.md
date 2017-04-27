@@ -11,7 +11,7 @@ mkdir -p localTempDir
 export LD_LIBRARY_PATH=/home/terark/Documents/zzz/rocksdb
 
 env LD_LIBRARY_PATH=/home/terark/workspace/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH \
-    LD_PRELOAD=libterark-zip-rocksdb-r.so:libterark-core-r.so:libterark-fsa-r.so:libterark-zbs-r.so \
+    LD_PRELOAD=libterark-zip-rocksdb-r.so         \
     TerarkZipTable_localTempDir=$PWD/localTempDir \
     TerarkZipTable_indexNestLevel=2               \
     TerarkZipTable_indexCacheRatio=0.005          \
