@@ -87,7 +87,11 @@ fieldcount=8
 
 ### 6. 加载数据
 ```bash
-./bin/ycsb load mongodb -P workloads/workloadc -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database -threads 16 > mongo_movies_load_thread_16.txt
+./bin/ycsb load mongodb \
+        -P workloads/workloadc \
+        -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database \
+        -threads 16 \
+    > mongo_movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
 
@@ -95,5 +99,9 @@ fieldcount=8
 
 ### 8. 进行测试
 ```bash
-./bin/ycsb run mongodb -P workloads/workloadc -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database -threads 16 > mongo_workloadc_read_thread_16.txt
+./bin/ycsb run mongodb \
+        -P workloads/workloadc \
+        -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database \
+        -threads 16 \
+    > mongo_workloadc_read_thread_16.txt
 ```
