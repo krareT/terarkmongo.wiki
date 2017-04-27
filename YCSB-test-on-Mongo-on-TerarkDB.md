@@ -91,9 +91,10 @@ fieldcount=8
 ./bin/ycsb load mongodb -P workloads/workloadc -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database -threads 16 > mongo_movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
+
 `mongodb.url` 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 ### 8. 进行测试
-```
+```bash
 ./bin/ycsb run mongodb -P workloads/workloadc -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database -threads 16 > mongo_workloadc_read_thread_16.txt
 ```
