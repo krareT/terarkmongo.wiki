@@ -5,12 +5,9 @@
 - 启动 Mongod:
 ```bash
 cd /path/to/mongod
-
 mkdir -p localTempDir
-
-export LD_LIBRARY_PATH=/home/terark/Documents/zzz/rocksdb
-
-env LD_LIBRARY_PATH=/home/terark/workspace/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH \
+export LD_LIBRARY_PATH=/path/to/rocksdb # librocksdb.so lies here
+env LD_LIBRARY_PATH=/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH \
     LD_PRELOAD=libterark-zip-rocksdb-r.so         \
     TerarkZipTable_localTempDir=$PWD/localTempDir \
     TerarkZipTable_indexNestLevel=2               \
