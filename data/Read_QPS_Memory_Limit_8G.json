@@ -1,0 +1,32 @@
+{
+	"figsize": [
+		12,
+		9
+	],
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"title": "Read (QPS) Memory Limit 8G",
+	"xlabel": "",
+	"ydata": [
+		{
+			"ydata": [
+				7231,
+				7737,
+				117074
+			],
+			"label": "Uniform"
+		},
+		{
+			"ydata": [
+				7694,
+				13667,
+				119869
+			],
+			"label": "Zipfian"
+		}
+	],
+	"ylablel": ""
+}

@@ -1,0 +1,24 @@
+{
+	"title": "Read Memory Usage (GB)",
+	"xlabel": "",
+	"figsize": [
+		12,
+		9
+	],
+	"ylablel": "",
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				18.61,
+				16.92,
+				2.84
+			]
+		}
+	]
+}

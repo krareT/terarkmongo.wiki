@@ -1,0 +1,32 @@
+{
+	"ylablel": "",
+	"ydata": [
+		{
+			"ydata": [
+				1985.0,
+				4807.0,
+				4123.0
+			],
+			"label": "95th"
+		},
+		{
+			"ydata": [
+				2517.0,
+				8383.0,
+				5211.0
+			],
+			"label": "99th"
+		}
+	],
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"title": "Read Percentile Latency (us) Memory Limit 2G",
+	"figsize": [
+		12,
+		9
+	],
+	"xlabel": ""
+}

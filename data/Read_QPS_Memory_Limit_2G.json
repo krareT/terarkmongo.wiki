@@ -1,0 +1,32 @@
+{
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"ydata": [
+		{
+			"label": "Uniform",
+			"ydata": [
+				6151,
+				2249,
+				5932
+			]
+		},
+		{
+			"label": "Zipfian",
+			"ydata": [
+				7030,
+				3560,
+				9049
+			]
+		}
+	],
+	"title": "Read (QPS) Memory Limit 2G",
+	"figsize": [
+		12,
+		9
+	],
+	"xlabel": "",
+	"ylablel": ""
+}

@@ -1,0 +1,32 @@
+{
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"label": "95th",
+			"ydata": [
+				1729.0,
+				4079.0,
+				83.0
+			]
+		},
+		{
+			"label": "99th",
+			"ydata": [
+				2221.0,
+				4795.0,
+				122.0
+			]
+		}
+	],
+	"ylablel": "",
+	"xlabel": "",
+	"title": "Read Percentile Latency (us) Memory Limit 8G",
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"ydata": [
+		{
+			"ydata": [
+				1756.0,
+				4579.0,
+				81.0
+			],
+			"label": "95th"
+		},
+		{
+			"ydata": [
+				2223.0,
+				5039.0,
+				118.0
+			],
+			"label": "99th"
+		}
+	],
+	"title": "Read Percentile Latency (us) Memory Limit 4G",
+	"xlabel": "",
+	"ylablel": "",
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"figsize": [
+		12,
+		9
+	]
+}

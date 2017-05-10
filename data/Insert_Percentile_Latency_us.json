@@ -1,0 +1,32 @@
+{
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"label": "95th",
+			"ydata": [
+				69.0,
+				83.0,
+				136.0
+			]
+		},
+		{
+			"label": "99th",
+			"ydata": [
+				85.0,
+				99.0,
+				169.0
+			]
+		}
+	],
+	"ylablel": "",
+	"title": "Insert Percentile Latency (us)",
+	"xlabel": ""
+}

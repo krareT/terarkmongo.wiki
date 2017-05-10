@@ -1,0 +1,32 @@
+{
+	"ydata": [
+		{
+			"label": "Uniform",
+			"ydata": [
+				6715,
+				3190,
+				121834
+			]
+		},
+		{
+			"label": "Zipfian",
+			"ydata": [
+				7075,
+				5298,
+				120939
+			]
+		}
+	],
+	"ylablel": "",
+	"title": "Read (QPS) Memory Limit 4G",
+	"figsize": [
+		12,
+		9
+	],
+	"xlabel": "",
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	]
+}

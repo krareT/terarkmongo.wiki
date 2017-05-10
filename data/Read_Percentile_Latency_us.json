@@ -1,0 +1,32 @@
+{
+	"figsize": [
+		12,
+		9
+	],
+	"ylablel": "",
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"title": "Read Percentile Latency (us)",
+	"ydata": [
+		{
+			"label": "95th",
+			"ydata": [
+				75.0,
+				87.0,
+				84.0
+			]
+		},
+		{
+			"label": "99th",
+			"ydata": [
+				109.0,
+				126.0,
+				120.0
+			]
+		}
+	],
+	"xlabel": ""
+}

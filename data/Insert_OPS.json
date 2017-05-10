@@ -1,0 +1,24 @@
+{
+	"xdata": [
+		"wiredtiger",
+		"rocksdb",
+		"terarkdb"
+	],
+	"title": "Insert (OPS)",
+	"figsize": [
+		12,
+		9
+	],
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				18414,
+				15082,
+				10679
+			]
+		}
+	],
+	"ylablel": "",
+	"xlabel": ""
+}
