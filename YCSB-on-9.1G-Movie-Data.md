@@ -43,8 +43,8 @@ We've embedded TerarkDB into MongoDB's community distribution as storage engine�
 
 ### 3.Write Performance
 - The graphs below are **Write Speed** and **95/99 Percentile Latency**：
-![insert_ops.png](images/ycsb-on-mongo/insert_ops.png)
-![insert_latency.png](images/ycsb-on-mongo/insert_latency.png)
+![Insert OPS](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Insert_OPS.svg)
+![Insert Latency](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Insert_Percentile_Latency_us.svg)
 
 
 ### 4.Read Performance
@@ -59,35 +59,34 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 #### 4.1.Data Much Smaller than Memory（Memory 64GB）
 - These graphs are **Compressed Data Size** and **Memory Usage**：
 - Since the compression ratio is not related to the memory of the reading test, we won't report it in the rest of this article.
-![storage_size.png](images/ycsb-on-mongo/storage_size.png)
-![memory_usage.png](images/ycsb-on-mongo/memory_usage.png)
+![Storage Size](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Data_Storage_Size_GB.svg)
+![Memory Usage](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Memory_Usage_GB.svg)
 - All the tests behind will use the same dataset.
 - YCSB client uses 240% CPU in the whole process.
-![read_qps_unlimied.png](images/ycsb-on-mongo/read_qps_unlimied.png)
-![read_latency_unlimied.png](images/ycsb-on-mongo/read_latency_unlimied.png)
+![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Unlimited.svg)
+![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us.svg)
 
 #### 4.2.Data Smaller than Memory（Memory 8GB）
 - Under this scenario, data is a little smaller than memory, we set database cache 4G (to cache de-compressed data).
    - （Wiredtiger and RocksDB both recommend use half of the physical memory as cache）.
 - TerarkDB only needs 2.84G memory，much smaller than 8G, read performance is not affected.
 - 95/99 percentile latency of reading is under `Uniform Distribution`
-![read_qps_8g.png](images/ycsb-on-mongo/read_qps_8g.png)
-![read_latency_8g.png](images/ycsb-on-mongo/read_latency_8g.png)
+![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_8G.svg)
+![Read Latency_8G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_8G.svg)
 
 #### 4.3.Data Lager than Memory（Memory 4GB）
 - Data is a little larger than memory, we set the database cache to 2G
 - TerarkDB only needs 2.84G memory，much smaller than 4G, so TerarkDB is not affected.
 - 95/99 percentile latency of reading is under `Uniform Distribution`
-![read_qps_4g.png](images/ycsb-on-mongo/read_qps_4g.png)
-![read_latency_4g.png](images/ycsb-on-mongo/read_latency_4g.png)
+![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_4G.svg)
+![Read Latency_4G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_4G.svg)
 
 #### 4.4.Data Much Lager than Memory（Memory 2GB）
 - All engines don't have enough memory and will be affected
 - Bottleneck is file system IO, all engines' performance drop down rapidly
 - 95/99 percentile latency of reading is under `Uniform Distribution`
-![read_qps_2g.png](images/ycsb-on-mongo/read_qps_2g.png)
-![read_latency_2g.png](images/ycsb-on-mongo/read_latency_2g.png)
-
+![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_2G.svg)
+![Read Latency_2G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_2G.svg)
 <br/>
 <br/>
 <br/>
@@ -137,9 +136,8 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 
 ### 3.写性能
 - 以下为**写入速度**与**95/99分位延迟数据**：
-![insert_ops.png](images/ycsb-on-mongo/insert_ops.png)
-![insert_latency.png](images/ycsb-on-mongo/insert_latency.png)
-
+![Insert OPS](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Insert_OPS.svg)
+![Insert Latency](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Insert_Percentile_Latency_us.svg)
 
 ### 4.读性能
 我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。需要注意的是，除了数据远小于内存，其它的的读测试均是**均匀分布**与**齐普夫分布**测试。
@@ -151,31 +149,33 @@ Note that, all of the tests are under `Uniform Distribution` and `Zipf Distribut
 #### 4.1.数据远小于内存（内存64GB）
 - 以下为**数据压缩后大小**与**内存占用**：
 - 由于压缩后数据库的尺寸(Storage Size)与读测试的内存限制无关，后面不再重复 Storage Size 图表
-![storage_size.png](images/ycsb-on-mongo/storage_size.png)
-![memory_usage.png](images/ycsb-on-mongo/memory_usage.png)
+![Storage Size](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Data_Storage_Size_GB.svg)
+![Memory Usage](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Memory_Usage_GB.svg)
+
 - 后续所有测试都使用同一份数据
 - YCSB客户端全程占用 240% 以上CPU
-![read_qps_unlimied.png](images/ycsb-on-mongo/read_qps_unlimied.png)
-![read_latency_unlimied.png](images/ycsb-on-mongo/read_latency_unlimied.png)
+![Read QPS Unlimited](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Unlimited.svg)
+![Read Latency Unlimited](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us.svg)
 
 #### 4.2.数据略小于内存（内存8GB）
 - 此种情况下内存比数据略大，设置数据库专用缓存(缓存解压后的数据) 4G 
    - （Wiredtiger 和 RocksDB 官方均推荐配置该缓存占物理内存一半）
 - TerarkDB 需要的内存只有 2.84G，远小于8G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![read_qps_8g.png](images/ycsb-on-mongo/read_qps_8g.png)
-![read_latency_8g.png](images/ycsb-on-mongo/read_latency_8g.png)
+![Read QPS 8G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_8G.svg)
+![Read Latency_8G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_8G.svg)
 
 #### 4.3.数据略大于内存（内存4GB）
 - 此种情况下内存比数据略大，设置缓存2G
 - TerarkDB 需要的内存只有 2.84G，远小于4G，不影响性能
 - 读95/99分位延迟数据为均匀分布测试结果
-![read_qps_4g.png](images/ycsb-on-mongo/read_qps_4g.png)
-![read_latency_4g.png](images/ycsb-on-mongo/read_latency_4g.png)
+![Read QPS 4G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_4G.svg)
+![Read Latency_4G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_4G.svg)
 
 #### 4.4.数据大于内存（内存2GB）
 - 此种情况下所有存储引擎都达不到需要的内存
 - 瓶颈在于文件IO，所有引擎的速度严重下降
 - 读95/99分位延迟数据为均匀分布测试结果
-![read_qps_2g.png](images/ycsb-on-mongo/read_qps_2g.png)
-![read_latency_2g.png](images/ycsb-on-mongo/read_latency_2g.png)
+![Read QPS 2G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_QPS_Memory_Limit_2G.svg)
+![Read Latency_2G](https://cdn.rawgit.com/wiki/Terark/mongo-on-terarkdb/images/ycsb-on-mongo/Read_Percentile_Latency_us_Memory_Limit_2G.svg)
+
