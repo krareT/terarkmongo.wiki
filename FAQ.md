@@ -1,3 +1,5 @@
+[[中文|常见问题]]
+
 ## How can I run Mongo on TerarkDB ?
 You should compile MongoRocks with dynamic link to librocksdb.so, and load `terark`'s commercial dynamic library for rocksdb by `LD_PRELOAD`. 
 
