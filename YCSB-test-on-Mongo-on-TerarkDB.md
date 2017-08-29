@@ -37,37 +37,28 @@ db.createCollection("usertable")
 ```
 
 ### 3. 下载、处理测试所需数据
-我们测试使用的是 [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)，下载存为 movies.txt
-
-使用以下命令处理下载下来的 movies.txt，将列名中的 / 去掉：
-```bash
-sed 's,^\(\w*\)/,\1,' movies.txt > movies_ycsb.txt
-```
+测试数据可以选择任何行记录的数据作为数据源，这里我们测试推荐使用 [wikipedia](#) 开源的打包数据
 
 ### 4. 获取并编译 Terark 修改版的 YCSB
 ```bash
 git clone git@github.com:Terark/YCSB.git
+git checkout dev
 cd YCSB
 mvn clean package
 ```
+修改版的 YCSB 中我们定制了一个 FileWorkload 
 
 ### 5. 配置测试以及连接信息
-编辑 workloads/workloadc 配置测试信息
+测试的配置文件如下:
+
 ```
-recordcount=7911684
-#operationcount=1000
+#workloadc
+
+recordcount=38508222
 
 # total operation count
 operationcount=64000000
-#operationcount=32000000
-#operationcount=16000000
-#operationcount=8000000
-#operationcount=4000000
-workload=com.yahoo.ycsb.workloads.CoreWorkload
-
-readallfields=true
-sourcefromself=false
-#batchreadsize=96
+workload=com.yahoo.ycsb.workloads.FileWorkload
 
 # portions of read/update/scan/insert operations
 readproportion=1
@@ -75,22 +66,36 @@ updateproportion=0
 scanproportion=0
 insertproportion=0
 
-# from `uniform` to `zipfian`
-requestdistribution=zipfian
+requestdistribution=uniform
 
 # add the following lines:
-movie=true
-movie_path=/path/to/movies_ycsb.txt
-sourcefromself=false
-fieldcount=8
+datafile=/path/to/wikipedia.txt
+fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
+writerate=0.3
+batchread=10
+delimiter=\t
 ```
+
+
+参数说明：
+```
+workload：指定我们定制的 workload：FileWorkload
+datafile：源数据的路径
+fieldnames：每行数据中使用指定分隔符分割的数据项，每一个使用“,”分割，数量需要和源数据中数据项相同
+writerate：读写比例
+batchread：当其等于 1 时，使用 read；大于 1 时，使用 batchRead
+delimiter：源数据中分割各数据项的分割符，如：“\t”，“\0”
+```
+
+其余选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
 ### 6. 加载数据
 ```bash
 ./bin/ycsb load mongodb \
-        -P workloads/workloadc \
+        -P workloadc \
         -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database \
         -threads 16 \
+        -p mongodb.upsert=true
     > mongo_movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
@@ -100,8 +105,9 @@ fieldcount=8
 ### 8. 进行测试
 ```bash
 ./bin/ycsb run mongodb \
-        -P workloads/workloadc \
+        -P workloadc \
         -p mongodb.url=mongodb://root:root@127.0.0.1:27017/database \
         -threads 16 \
+        -p mongodb.upsert=true
     > mongo_workloadc_read_thread_16.txt
 ```
