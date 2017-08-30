@@ -123,10 +123,7 @@ delimiter=\t
 Start script：
 
 ```bash
-./bin/ycsb load mongodb \
-        -P wikipedia_load.conf \
-        -threads 16 \         
-    > wikipedia_load_thread_16.txt
+./bin/ycsb load mongodb -P wikipedia_load.conf -threads 16 > load_wikipedia_thread_16.txt
 ```
 
 The output file will generate a basic stats information after test, in the meanwhile you can monitor realtime speed and other info from console.
@@ -150,16 +147,13 @@ mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
 # Batch read limit
-batchread=10
+batchread=1
 ```
 
 Start script
 
 ```bash
-./bin/ycsb run mongodb \
-        -P wikipedia_read.conf \
-        -threads 16 \ # 16 read threads
-    > wikipedia_read_thread_16.txt
+./bin/ycsb run mongodb -P wikipedia_read.conf -threads 16 > read_wikipedia_thread_16.txt
 ```
 
 
@@ -182,16 +176,13 @@ mongodb.upsert=true
 
 # Write rate ratio，0.05 means 5%
 writerate=0.05
-batchread=10
+batchread=1
 ```
 
 Start Script：
 
 ```bash
-./bin/ycsb run mongodb \
-        -P wikipedia_readwrite.conf \
-        -threads 16 \
-    > wikipedia_readwrite_thread_16.txt
+./bin/ycsb run mongodb -P wikipedia_readwrite.conf -threads 16 > readwrite_wikipedia_thread_16.txt
 ```
 
 Explain of read-write test：
