@@ -74,32 +74,9 @@ mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 
 `wikipedia_load.conf`, `wikipedia_read.conf`,`wikipedia_readwrite.conf`
 
-每个配置文件的配置项目各不相同, 如：
+完整的配置选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
-```
-#myworkload-mongo
-
-recordcount=38508222
-
-# total operation count
-operationcount=64000000
-workload=com.yahoo.ycsb.workloads.FileWorkload
-
-requestdistribution=uniform
-
-mongodb.url=mongodb://root:root@127.0.0.1:27017/database
-mongodb.upsert=true
-
-# 测试源数据准备:
-datafile=/path/to/wikipedia.txt
-fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
-writerate=0.3
-batchread=10
-delimiter=\t
-```
-
-
-参数说明：
+每个配置文件的配置项目各不相同, 参数的大致说明：
 ```
 workload：指定我们定制的 workload：FileWorkload
 datafile：源数据的路径
@@ -111,8 +88,6 @@ mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一�
 mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 ```
-
-其余完整选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
 
 #### 5.2. 加载数据
