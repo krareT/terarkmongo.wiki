@@ -11,7 +11,6 @@
 
 ```bash
 cd /path/to/mongod
-
 ./mongod -f config # `config` 是默认的配置文件
 ```
 
@@ -107,7 +106,7 @@ mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/T
 其余完整选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
 
-#### 6.1. 加载数据
+#### 5.2. 加载数据
 配置文件示例(`wikipedia_load.conf `)：
 
 ```
