@@ -11,29 +11,13 @@
 
 ```bash
 cd /path/to/mongod
-mkdir -p localTempDir
 
-# for librocksdb.so and libterark-zip-rocksdb-r.so ...
-export LD_LIBRARY_PATH=/path/to/rocksdb:/path/to/terark-zip-rocksdb/lib:$LD_LIBRARY_PATH
-
-env LD_PRELOAD=libterark-zip-rocksdb-r.so         \
-    TerarkZipTable_localTempDir=$PWD/localTempDir \
-    TerarkZipTable_indexNestLevel=2               \
-    TerarkZipTable_indexCacheRatio=0.005          \
-    TerarkZipTable_smallTaskMemory=1G             \
-    TerarkZipTable_softZipWorkingMemLimit=16G     \
-    TerarkZipTable_hardZipWorkingMemLimit=32G     \
-    ./mongod                                      \
-    --storageEngine=rocksdb                       \
-    --oplogSize=1                                 \
-    --nojournal                                   \
-    --rocksdbCacheSizeGB=4                        \
-    #end param
-
+./mongod -f config # `config` 是默认的配置文件
 ```
 
 - 创建测试用户及测试数据库
-```javascript
+
+```bash
 cd /path/to/mongo
 ./mongo
 use database
@@ -42,24 +26,44 @@ db.auth("root", "root")
 db.createCollection("usertable")
 ```
 
-### 3. 下载、处理测试所需数据
+### 3. 准备原始数据
 测试数据可以选择任何行记录的数据作为数据源，这里我们测试推荐使用 [wikipedia](#) 开源的打包数据
 
-### 4. 获取并编译 Terark 修改版的 YCSB
+
+### 4. 下载并编译 Terark 修改版的 YCSB
+
 ```bash
 git clone git@github.com:Terark/YCSB.git
 git checkout dev
 cd YCSB
-mvn clean package
+mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 ```
 
-修改版的 YCSB 中我们定制了一个 FileWorkload，从源数据文件按行读取并加载到数据中进行压力测试，以尽可能的模拟实际应用中对于数据库的使用。FileWorkload 中可以设置不同的读写比例（writerate）来实现读写混合测试，因测试中一般会使用较大的数据文件，故为了便于测试，读写混合操作为在随机读操作下按读写比例（writerate）将读出的数据写入到另一个临时表中。因此当读写比例不为零时，所测得的 ops 为纯随机读 ops 加上读写 ops 与读写比例的乘积。随机读测试中为了能尽量测试出引擎层的性能，避免在 mongodb 协议层花费太多资源，添加使用 batchRead 接口，当  batchread 设置为大于 1 的整数时，随机读使用 batchRead，此时测出的 ops 为 batchRead 的 ops。
+这个步骤会编译必须的一些模块。
 
-### 5. 配置测试以及连接信息
-测试的配置文件如下:
+**YCSB的修改说明：**
+
+修改版的 YCSB 中我们定制了一个 FileWorkload，从源数据文件按行读取并加载到数据中进行压力测试，以尽可能的模拟实际应用中对于数据库的使用。
+
+FileWorkload 中可以设置不同的读写比例（writerate）来实现读写混合测试，因测试中一般会使用较大的数据文件，故为了便于测试，读写混合操作为在随机读操作下按读写比例（writerate）将读出的数据写入到另一个临时表中。因此当读写比例不为零时，所测得的 ops 为纯随机读 ops 加上读写 ops 与读写比例的乘积。
+
+随机读测试中为了能尽量测试出引擎层的性能，避免在 mongodb 协议层花费太多资源，添加使用 batchRead 接口，当  batchread 设置为大于 1 的整数时，随机读使用 batchRead，此时测出的 ops 为 batchRead 的 ops。
+
+
+### 5. 开始测试
+整个测试过程，可以大致分为三个阶段，分别是：
+
+- 数据加载（只写）
+- 随机读测试（只读）
+- 读写混合测试
+
+#### 5.1. 配置文件准备
+根据上面三个阶段，我们可以在YCSB根目录创建三个不同的配置文件，如：`wikipedia_load.conf`, `wikipedia_read.conf`,`wikipedia_readwrite.conf`
+
+每个配置文件的配置项目各不相同, 如：
 
 ```
-#workloadc
+#myworkload-mongo
 
 recordcount=38508222
 
@@ -68,17 +72,17 @@ operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
 # portions of read/update/scan/insert operations
-readproportion=1
+readproportion=0
 updateproportion=0
 scanproportion=0
-insertproportion=0
+insertproportion=1
 
 requestdistribution=uniform
 
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
-# add the following lines:
+# 测试源数据准备:
 datafile=/path/to/wikipedia.txt
 fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
 writerate=0.3
@@ -96,20 +100,58 @@ writerate：读写比例
 batchread：当其等于 1 时，使用 read；大于 1 时，使用 batchRead
 delimiter：源数据中分割各数据项的分割符，如：“\t”，“\0”
 mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一个临时表中，而可能会导致主键冲突，故将 upsert 设为 true
+mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
+
 ```
 
-其余选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
+其余完整选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
-### 6. 加载数据
+
+#### 6.1. 加载数据
+配置文件示例(`wikipedia_load.conf `)：
+
+```
+# wikipedia_load.conf
+
+recordcount=38508222
+
+# total operation count
+operationcount=64000000
+workload=com.yahoo.ycsb.workloads.FileWorkload
+
+# portions of read/update/scan/insert operations
+readproportion=0
+updateproportion=0
+scanproportion=0
+insertproportion=1
+
+requestdistribution=uniform
+
+mongodb.url=mongodb://root:root@127.0.0.1:27017/database
+mongodb.upsert=true
+
+# 测试源数据准备:
+datafile=/path/to/wikipedia.txt
+fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
+writerate=0.3
+batchread=10
+delimiter=\t
+```
+
+
+启动脚本：
+
 ```bash
-./bin/ycsb load mongodb \
-        -P workloadc \
-        -threads 16 \
-    > mongo_movies_load_thread_16.txt
+./bin/ycsb load mongodb \     # load 表示数据加载
+        -P wikipedia_load.conf \ # 指定配置文件
+        -threads 16 \         # 使用16个线程
+    > wikipedia_load_thread_16.txt  # 结果输出文件
 ```
-`-threads 16` 指定线程数为 16
 
-`mongodb.url` 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
+输出文件说明：
+
+#### 6.2. 随机读测试
+
 
 ### 8. 进行测试
 ```bash
