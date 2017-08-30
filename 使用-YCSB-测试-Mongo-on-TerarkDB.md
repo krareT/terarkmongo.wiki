@@ -72,12 +72,6 @@ recordcount=38508222
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
-# portions of read/update/scan/insert operations
-readproportion=0
-updateproportion=0
-scanproportion=0
-insertproportion=1
-
 requestdistribution=uniform
 
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
@@ -114,16 +108,11 @@ mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/T
 ```
 # wikipedia_load.conf
 
-# 需要插入的数据条数
+# 需要插入的数据条数，一般是数据源的行数
 recordcount=38508222
 
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
-# 配置为只插入数据
-readproportion=0
-updateproportion=0
-scanproportion=0
-insertproportion=1
 
 # 配置 MongoDB 服务器地址，最好和测试程序在同一个机器
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
@@ -149,13 +138,70 @@ delimiter=\t
 
 输出文件在测试完成后会输出统一的统计信息，在测试过程中控制台会显示实时写入速度，和预估的写入剩余时间。
 
-#### 6.2. 随机读测试
+#### 5.2. 随机读测试
+配置文件示例(`wikipedia_read.conf `)：
 
+```
+# wikipedia_read.conf
 
-### 8. 进行测试
+# 总操作数，自由定义
+operationcount=64000000
+workload=com.yahoo.ycsb.workloads.FileWorkload
+
+# 使用 uniform 分布进行读测试
+requestdistribution=uniform
+
+mongodb.url=mongodb://root:root@127.0.0.1:27017/database
+mongodb.upsert=true
+
+# 批量度设置，一次读取多少数据
+batchread=10
+```
+
+启动测试脚本：
+
 ```bash
 ./bin/ycsb run mongodb \
-        -P workloadc \
-        -threads 16 \
-    > mongo_workloadc_read_thread_16.txt
+        -P wikipedia_read.conf \
+        -threads 16 \ # 16 个读线程
+    > wikipedia_read_thread_16.txt
 ```
+
+
+#### 5.4. 读写混合测试
+
+配置文件示例(`wikipedia_readwrite.conf `)：
+
+```
+# wikipedia_readwrite.conf
+
+# 总操作数，自由定义
+operationcount=64000000
+workload=com.yahoo.ycsb.workloads.FileWorkload
+
+# 使用 uniform 分布进行读测试
+requestdistribution=uniform
+
+mongodb.url=mongodb://root:root@127.0.0.1:27017/database
+mongodb.upsert=true
+
+# 写占的比例，0.05 表示 5%
+writerate=0.05
+# 批量度设置，一次读取多少数据
+batchread=10
+```
+
+启动测试脚本：
+
+```bash
+./bin/ycsb run mongodb \
+        -P wikipedia_readwrite.conf \
+        -threads 16 \ # 16 个读线程
+    > wikipedia_readwrite_thread_16.txt
+```
+
+读写混合测试说明：
+1. 程序会在每次请求前生成 KEY 进行随机读取
+2. 读取到的数据，会按照预定的比例写回到另一个临时表中(`usertable_for_write`)
+3. 每次开始测试之前，需要先清空临时表 `usertable_for_write `
+
