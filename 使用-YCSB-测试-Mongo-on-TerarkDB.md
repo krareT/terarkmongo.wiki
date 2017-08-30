@@ -14,6 +14,28 @@ cd /path/to/mongod
 ./mongod -f config # `config` 是默认的配置文件
 ```
 
+配置文件说明：
+
+```
+net:
+  bindIp: "0.0.0.0"
+  port: 27017
+storage:
+  dbPath: "data" # 必须提前创建数据目录
+  engine: "rocksdb"
+  rocksdb:
+    maxWriteMBPerSec: 200 # 文件写入速度限流，根据 SSD 的性能调整
+    terarkdb:
+      enabled: true
+      localTempDir: "data/terark-tmp" # 必须提前创建
+      cleanTempDir: true
+      softZipWorkingMemLimit: 17179869184  # 16G，用总内存的 1/8
+      hardZipWorkingMemLimit: 34359738368  # 32G，总内存的 1/4
+      smallTaskMemory: 1073741824  # 1G，总内存的 1/64
+```
+
+
+
 - 创建测试用户及测试数据库
 
 ```bash
@@ -195,4 +217,3 @@ batchread=10
 1. 程序会在每次请求前生成 KEY 进行随机读取
 2. 读取到的数据，会按照预定的比例写回到另一个临时表中(`usertable_for_write`)
 3. 每次开始测试之前，需要先清空临时表 `usertable_for_write `
-
