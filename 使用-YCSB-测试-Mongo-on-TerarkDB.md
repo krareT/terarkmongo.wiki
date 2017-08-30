@@ -89,9 +89,10 @@ writerate：读写比例
 batchread：当其等于 1 时，使用 read；大于 1 时，使用 batchRead
 delimiter：源数据中分割各数据项的分割符，如：“\t”，“\0”
 mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一个临时表中，而可能会导致主键冲突，故将 upsert 设为 true
-mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 ```
+
+mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 
 #### 5.2. 加载数据
