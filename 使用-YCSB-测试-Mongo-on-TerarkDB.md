@@ -57,7 +57,9 @@ FileWorkload 中可以设置不同的读写比例（writerate）来实现读写�
 - 读写混合测试
 
 #### 5.1. 配置文件准备
-根据上面三个阶段，我们可以在YCSB根目录创建三个不同的配置文件，如：`wikipedia_load.conf`, `wikipedia_read.conf`,`wikipedia_readwrite.conf`
+根据上面三个阶段，我们可以在YCSB根目录创建三个不同的配置文件，如：
+
+`wikipedia_load.conf`, `wikipedia_read.conf`,`wikipedia_readwrite.conf`
 
 每个配置文件的配置项目各不相同, 如：
 
@@ -112,28 +114,26 @@ mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/T
 ```
 # wikipedia_load.conf
 
+# 需要插入的数据条数
 recordcount=38508222
 
-# total operation count
-operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
-# portions of read/update/scan/insert operations
+# 配置为只插入数据
 readproportion=0
 updateproportion=0
 scanproportion=0
 insertproportion=1
 
-requestdistribution=uniform
-
+# 配置 MongoDB 服务器地址，最好和测试程序在同一个机器
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
-# 测试源数据准备:
+# 准备插入的数据源
 datafile=/path/to/wikipedia.txt
+# 数据源文件中，单行数据代表的各个字段名称
 fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
-writerate=0.3
-batchread=10
+# 单行数据中多个字端的字段分隔符
 delimiter=\t
 ```
 
@@ -147,7 +147,7 @@ delimiter=\t
     > wikipedia_load_thread_16.txt  # 结果输出文件
 ```
 
-输出文件说明：
+输出文件在测试完成后会输出统一的统计信息，在测试过程中控制台会显示实时写入速度，和预估的写入剩余时间。
 
 #### 6.2. 随机读测试
 
