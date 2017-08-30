@@ -40,15 +40,6 @@ mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 
 这个步骤会编译必须的一些模块。
 
-**YCSB的修改说明：**
-
-修改版的 YCSB 中我们定制了一个 FileWorkload，从源数据文件按行读取并加载到数据中进行压力测试，以尽可能的模拟实际应用中对于数据库的使用。
-
-FileWorkload 中可以设置不同的读写比例（writerate）来实现读写混合测试，因测试中一般会使用较大的数据文件，故为了便于测试，读写混合操作为在随机读操作下按读写比例（writerate）将读出的数据写入到另一个临时表中。因此当读写比例不为零时，所测得的 ops 为纯随机读 ops 加上读写 ops 与读写比例的乘积。
-
-随机读测试中为了能尽量测试出引擎层的性能，避免在 mongodb 协议层花费太多资源，添加使用 batchRead 接口，当  batchread 设置为大于 1 的整数时，随机读使用 batchRead，此时测出的 ops 为 batchRead 的 ops。
-
-
 ### 5. 开始测试
 整个测试过程，可以大致分为三个阶段，分别是：
 
