@@ -1,3 +1,5 @@
+[[English | YCSB test on Mongo on TerarkDB]]
+
 ### 1. 下载 Mongo on TerarkDB
 目前我们提供了一个静态编译版本的 Mongo on TerarkDB 供用户进行测试，请通过下方的链接进行下载。
 
