@@ -1,8 +1,14 @@
-### 1. 编译安装并运行 [Mongo on TerarkDB](https://github.com/Terark/mongo-on-terarkdb.git)
-由源代码[[编译安装|Compile-From-Source]]，或者使用预先编译好的[[二进制文件安装|Binary-Installation-(Dynamic-Linked)]]并运行。
+### 1. 下载 Mongo on TerarkDB
+目前我们提供了一个静态编译版本的 Mongo on TerarkDB 供用户进行测试，请通过下方的链接进行下载。
+
+[下载 mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g++-4.8.tar.bz2)
+
+完成下载后，您可以直接安装运行即可。
 
 ### 2. 创建测试所需的数据库以及表
+
 - 启动 Mongod:
+
 ```bash
 cd /path/to/mongod
 mkdir -p localTempDir
