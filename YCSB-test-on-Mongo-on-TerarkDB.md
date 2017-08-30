@@ -137,7 +137,8 @@ Config file(`wikipedia_read.conf `)：
 
 ```
 # wikipedia_read.conf
-
+# How many records/lines in the dataset file
+recordcount=38508222
 # Total operations, as many as you want
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
@@ -168,7 +169,8 @@ Config file(`wikipedia_readwrite.conf `)：
 
 ```
 # wikipedia_readwrite.conf
-
+# How many records/lines in the dataset file
+recordcount=38508222
 # Total opertions
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
