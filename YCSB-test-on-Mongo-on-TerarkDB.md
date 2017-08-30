@@ -88,112 +88,110 @@ Some of them are:
 datafile：Dataset file
 fieldnames：Each line in the dataset file is a record, `fieldnames` indicates each field in a line, seperated by `,`
 writerate：Write read ratio
-batchread：当其等于 1 时，使用 read；大于 1 时，使用 batchRead
 delimiter：Fields seperator in each line of the dataset file, e.g. `\t`, `,`
 mongodb.url: [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 ```
 
 
-#### 5.2. Data Loading
+#### 5.2. Data Loading Test
 
 Config file(`wikipedia_load.conf `)：
 
 ```
 # wikipedia_load.conf
-# 需要插入的数据条数，一般是数据源的行数
+# How many records/lines in the dataset file
 recordcount=38508222
 
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
 
-# 配置 MongoDB 服务器地址，最好和测试程序在同一个机器
+# MongoDB Server address
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
-# 准备插入的数据源
+# Dataset file path
 datafile=/path/to/wikipedia.txt
-# 数据源文件中，单行数据代表的各个字段名称
+# Fields in dataset file
 fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
-# 单行数据中多个字端的字段分隔符
+# Fields seperator in each line
 delimiter=\t
 ```
 
 
-启动脚本：
+Start script：
 
 ```bash
-./bin/ycsb load mongodb \     # load 表示数据加载
-        -P wikipedia_load.conf \ # 指定配置文件
-        -threads 16 \         # 使用16个线程
-    > wikipedia_load_thread_16.txt  # 结果输出文件
+./bin/ycsb load mongodb \
+        -P wikipedia_load.conf \
+        -threads 16 \         
+    > wikipedia_load_thread_16.txt
 ```
 
-输出文件在测试完成后会输出统一的统计信息，在测试过程中控制台会显示实时写入速度，和预估的写入剩余时间。
+The output file will generate a basic stats information after test, in the meanwhile you can monitor realtime speed and other info from console.
 
-#### 5.2. 随机读测试
-配置文件示例(`wikipedia_read.conf `)：
+#### 5.2. Random Read Test
+
+Config file(`wikipedia_read.conf `)：
 
 ```
 # wikipedia_read.conf
 
-# 总操作数，自由定义
+# Total operations, as many as you want
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
-# 使用 uniform 分布进行读测试
+# Use uniform distribution for key pickup
 requestdistribution=uniform
 
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
-# 批量度设置，一次读取多少数据
+# Batch read limit
 batchread=10
 ```
 
-启动测试脚本：
+Start script
 
 ```bash
 ./bin/ycsb run mongodb \
         -P wikipedia_read.conf \
-        -threads 16 \ # 16 个读线程
+        -threads 16 \ # 16 read threads
     > wikipedia_read_thread_16.txt
 ```
 
 
-#### 5.4. 读写混合测试
+#### 5.4. Read-Write Mixed Test
 
-配置文件示例(`wikipedia_readwrite.conf `)：
+Config file(`wikipedia_readwrite.conf `)：
 
 ```
 # wikipedia_readwrite.conf
 
-# 总操作数，自由定义
+# Total opertions
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
-# 使用 uniform 分布进行读测试
 requestdistribution=uniform
 
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
-# 写占的比例，0.05 表示 5%
+# Write rate ratio，0.05 means 5%
 writerate=0.05
-# 批量度设置，一次读取多少数据
 batchread=10
 ```
 
-启动测试脚本：
+Start Script：
 
 ```bash
 ./bin/ycsb run mongodb \
         -P wikipedia_readwrite.conf \
-        -threads 16 \ # 16 个读线程
+        -threads 16 \
     > wikipedia_readwrite_thread_16.txt
 ```
 
-读写混合测试说明：
-1. 程序会在每次请求前生成 KEY 进行随机读取
-2. 读取到的数据，会按照预定的比例写回到另一个临时表中(`usertable_for_write`)
-3. 每次开始测试之前，需要先清空临时表 `usertable_for_write `
+Explain of read-write test：
+1. The test program will generate KEYs before each operation
+2. After reading, the data will be inserted into another temp table(`usertable_for_write`) for write
+3. You should delete the temp table before each read-write mixed test
