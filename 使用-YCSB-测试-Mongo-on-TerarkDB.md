@@ -136,6 +136,8 @@ delimiter=\t
 
 ```
 # wikipedia_read.conf
+# 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
+recordcount=38508222
 
 # 总操作数，自由定义
 operationcount=64000000
@@ -167,7 +169,8 @@ batchread=10
 
 ```
 # wikipedia_readwrite.conf
-
+# 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
+recordcount=38508222
 # 总操作数，自由定义
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
