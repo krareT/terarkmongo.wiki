@@ -1,43 +1,44 @@
 [[English | YCSB test on Mongo on TerarkDB]]
 
-### 1. Download Mongo on TerarkDB
-Now we provide a static compiled MongoDB, named Mongo on TerarkDB, please download it first:
+### 1. 下载 Mongo on TerarkDB
+目前我们提供了一个静态编译版本的 Mongo on TerarkDB 供用户进行测试，请通过下方的链接进行下载。
 
-[mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g++-4.8.tar.bz2)
+[下载 mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g++-4.8.tar.bz2)
 
-After download, you shall able to start it directly.
+完成下载后，您可以直接安装运行即可。
 
-### 2. Create test database and tables
+### 2. 创建测试所需的数据库以及表
 
-- Start Mongod Server:
+- 启动 Mongod:
 
 ```bash
 cd /path/to/mongod
-./mongod -f config # `config` is default configuration, you can change it as you want.
+./mongod -f config # `config` 是默认的配置文件
 ```
 
-`config` file description：
+配置文件说明：
 
 ```
 net:
   bindIp: "0.0.0.0"
   port: 27017
 storage:
-  dbPath: "data" # working data dir, should create before start
+  dbPath: "data" # 必须提前创建数据目录
   engine: "rocksdb"
   rocksdb:
-    maxWriteMBPerSec: 200 # File writing speed limit
+    maxWriteMBPerSec: 200 # 文件写入速度限流，根据 SSD 的性能调整
     terarkdb:
       enabled: true
-      localTempDir: "data/terark-tmp" # should create before start
+      localTempDir: "data/terark-tmp" # 必须提前创建
       cleanTempDir: true
-      softZipWorkingMemLimit: 17179869184  # 16G，set to 1/8 of physical memory
-      hardZipWorkingMemLimit: 34359738368  # 32G，set to 1/4 of physical memory
-      smallTaskMemory: 1073741824  # 1G，set to 1/64 of physical memory
+      softZipWorkingMemLimit: 17179869184  # 16G，用总内存的 1/8
+      hardZipWorkingMemLimit: 34359738368  # 32G，总内存的 1/4
+      smallTaskMemory: 1073741824  # 1G，总内存的 1/64
 ```
 
 
-- Create database user and DB
+
+- 创建测试用户及测试数据库
 
 ```bash
 cd /path/to/mongo
@@ -48,16 +49,13 @@ db.auth("root", "root")
 db.createCollection("usertable")
 ```
 
-### 3. Prepare test data
-You can use your own dataset, the only requirement is each line of your datafile should be a single record.
+### 3. 准备原始数据
+用户可以根据自己的需要，自行选择测试数据集，一般来说要求测试数据集每行是一条完整记录，强烈建议使用真实数据进行测试。
 
-We also provide a whole `wikipedia` dataset (about 103GB), we've compressed it to 17GB via `xz`, if you want to it  please contact us for download link.
+我们为用户提供 wikipedia 的全量数据（103GB），经过 xz 高度压缩后大约 17GB，如果需要请联系我们获取下载地址。
 
 
-### 4. Download and compile YCSB
-
-YCSB is a database benchmark tool created by Yahoo, we modified it for our needs:
-
+### 4. 下载并编译 Terark 修改版的 YCSB
 
 ```bash
 git clone git@github.com:Terark/YCSB.git
@@ -66,41 +64,42 @@ cd YCSB
 mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 ```
 
-After this, the YCSB will be compiled and ready to use.
+这个步骤会编译必须的一些模块。
 
-### 5. Testing
-The whole test progress can be introduced as three different but related steps:
+### 5. 开始测试
+整个测试过程，可以大致分为三个阶段，分别是：
 
-- Data Loading（Write only）
-- Random Read（Read only）
-- Read and Write mixed
+- 数据加载（只写）
+- 随机读测试（只读）
+- 读写混合测试
 
-#### 5.1. Prepare testing config file
-For each step, we need a different config fie, so we created three config files here:
+#### 5.1. 配置文件准备
+根据上面三个阶段，我们可以在YCSB根目录创建三个不同的配置文件，如：
 
 `wikipedia_load.conf`, `wikipedia_read.conf`,`wikipedia_readwrite.conf`
 
-The complete config options could be found [here](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
+完整的配置选项参考[这里](https://github.com/brianfrankcooper/YCSB/wiki/Core-Properties)
 
-Some of them are:
-
+每个配置文件的配置项目各不相同, 参数的大致说明：
 ```
-datafile：Dataset file
-fieldnames：Each line in the dataset file is a record, `fieldnames` indicates each field in a line, seperated by `,`
-writerate：Write read ratio
+workload：指定我们定制的 workload：FileWorkload
+datafile：源数据的路径
+fieldnames：每行数据中使用指定分隔符分割的数据项，每一个使用“,”分割，数量需要和源数据中数据项相同
+writerate：读写比例
 batchread：当其等于 1 时，使用 read；大于 1 时，使用 batchRead
-delimiter：Fields seperator in each line of the dataset file, e.g. `\t`, `,`
-mongodb.url: [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
+delimiter：源数据中分割各数据项的分割符，如：“\t”，“\0”
+mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一个临时表中，而可能会导致主键冲突，故将 upsert 设为 true
+mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/Terark/YCSB/tree/master/mongodb#mongodb-configuration-parameters)
 
 ```
 
 
-#### 5.2. Data Loading
-
-Config file(`wikipedia_load.conf `)：
+#### 5.2. 加载数据
+配置文件示例(`wikipedia_load.conf `)：
 
 ```
 # wikipedia_load.conf
+
 # 需要插入的数据条数，一般是数据源的行数
 recordcount=38508222
 
