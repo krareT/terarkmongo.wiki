@@ -123,10 +123,7 @@ delimiter=\t
 启动脚本：
 
 ```bash
-./bin/ycsb load mongodb \     # load 表示数据加载
-        -P wikipedia_load.conf \ # 指定配置文件
-        -threads 16 \         # 使用16个线程
-    > wikipedia_load_thread_16.txt  # 结果输出文件
+./bin/ycsb load mongodb -P wikipedia_load.conf -threads 16 > load_wikipedia_thread_16.txt
 ```
 
 输出文件在测试完成后会输出统一的统计信息，在测试过程中控制台会显示实时写入速度，和预估的写入剩余时间。
@@ -150,16 +147,13 @@ mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
 # 批量度设置，一次读取多少数据
-batchread=10
+batchread=1
 ```
 
 启动测试脚本：
 
 ```bash
-./bin/ycsb run mongodb \
-        -P wikipedia_read.conf \
-        -threads 16 \ # 16 个读线程
-    > wikipedia_read_thread_16.txt
+./bin/ycsb run mongodb -P wikipedia_read.conf -threads 16 > read_wikipedia_thread_16.txt
 ```
 
 
@@ -184,16 +178,13 @@ mongodb.upsert=true
 # 写占的比例，0.05 表示 5%
 writerate=0.05
 # 批量度设置，一次读取多少数据
-batchread=10
+batchread=1
 ```
 
 启动测试脚本：
 
 ```bash
-./bin/ycsb run mongodb \
-        -P wikipedia_readwrite.conf \
-        -threads 16 \
-    > wikipedia_readwrite_thread_16.txt
+./bin/ycsb run mongodb -P wikipedia_readwrite.conf -threads 16 > readwrite_wikipedia_thread_16.txt
 ```
 
 读写混合测试说明：
