@@ -188,7 +188,7 @@ batchread=10
 ```bash
 ./bin/ycsb run mongodb \
         -P wikipedia_readwrite.conf \
-        -threads 16 \ # 16 个读线程
+        -threads 16 \
     > wikipedia_readwrite_thread_16.txt
 ```
 
