@@ -98,7 +98,7 @@ mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一�
 ```bash
 ./bin/ycsb load mongodb \
         -P workloadc \
-        -threads 16
+        -threads 16 \
     > mongo_movies_load_thread_16.txt
 ```
 `-threads 16` 指定线程数为 16
@@ -109,6 +109,6 @@ mongodb.upsert=true：在混合测试中会把随机读出的数据插入到一�
 ```bash
 ./bin/ycsb run mongodb \
         -P workloadc \
-        -threads 16
+        -threads 16 \
     > mongo_workloadc_read_thread_16.txt
 ```
