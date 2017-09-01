@@ -13,7 +13,7 @@ After download, you shall able to start it directly.
 
 ```bash
 cd /path/to/mongod
-./mongod -f config # `config` is default configuration, you can change it as you want.
+LD_LIBRARY_PATH=$PWD/lib ./mongod -f config # `config` is default configuration, you can change it as you want.
 ```
 
 `config` file description：
