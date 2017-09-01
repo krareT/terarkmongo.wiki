@@ -13,7 +13,7 @@
 
 ```bash
 cd /path/to/mongod
-./mongod -f config # `config` 是默认的配置文件
+LD_LIBRARY_PATH=$PWD/lib ./mongod -f config # `config` 是默认的配置文件
 ```
 
 配置文件说明：
