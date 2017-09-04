@@ -3,7 +3,7 @@
 ### 1. Download Mongo on TerarkDB
 Now we provide a static compiled MongoDB, named Mongo on TerarkDB, please download it first:
 
-[mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g%2B%2B-4.8.tar.bz2)
+[mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g%2B%2B-4.8.tar.xz)
 
 After download, you shall able to start it directly.
 
