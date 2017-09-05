@@ -102,7 +102,7 @@ mongodb.url: 参考 [YCSB/MongoDB Configuration Parameters](https://github.com/T
 # wikipedia_load.conf
 
 # 需要插入的数据条数，一般是数据源的行数
-recordcount=38508222
+recordcount=38508221
 
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
@@ -134,7 +134,7 @@ delimiter=\t
 ```
 # wikipedia_read.conf
 # 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
-recordcount=38508222
+recordcount=38508221
 
 # 总操作数，自由定义
 operationcount=64000000
@@ -164,7 +164,7 @@ batchread=1
 ```
 # wikipedia_readwrite.conf
 # 数据源的行数，用来内部计算一些hash值试用，与其他阶段数值需要相同
-recordcount=38508222
+recordcount=38508221
 # 总操作数，自由定义
 operationcount=64000000
 workload=com.yahoo.ycsb.workloads.FileWorkload
