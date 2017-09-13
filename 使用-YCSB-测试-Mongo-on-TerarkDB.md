@@ -59,7 +59,6 @@ db.createCollection("usertable")
 
 ```bash
 git clone git@github.com:Terark/YCSB.git
-git checkout dev
 cd YCSB
 mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 ```
