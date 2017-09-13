@@ -61,7 +61,6 @@ YCSB is a database benchmark tool created by Yahoo, we modified it for our needs
 
 ```bash
 git clone git@github.com:Terark/YCSB.git
-git checkout dev
 cd YCSB
 mvn -pl com.yahoo.ycsb:mongodb-binding -am clean package
 ```
