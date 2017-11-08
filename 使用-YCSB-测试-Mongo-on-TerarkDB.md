@@ -106,7 +106,6 @@ recordcount=38508221
 workload=com.yahoo.ycsb.workloads.FileWorkload
 
 
-# 配置 MongoDB 服务器地址，最好和测试程序在同一个机器
 mongodb.url=mongodb://root:root@127.0.0.1:27017/database
 mongodb.upsert=true
 
