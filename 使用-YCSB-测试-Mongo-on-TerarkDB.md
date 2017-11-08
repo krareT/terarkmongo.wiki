@@ -112,6 +112,7 @@ mongodb.upsert=true
 # 准备插入的数据源
 datafile=/path/to/wikipedia.txt
 # 数据源文件中，单行数据代表的各个字段名称
+# 对于 wikipedia 数据可以是：cur_id,cur_namespace,cur_title,cur_text,cur_comment,cur_user,cur_user_text,cur_timestamp,cur_restrictions,cur_counter,cur_is_redirect,cur_minor_edit,cur_random,cur_touched,inverse_timestamp
 fieldnames=fieldname1,fieldname2,fieldname3,fieldname4,fieldname5,fieldname6,...
 # 单行数据中多个字端的字段分隔符
 delimiter=\t
