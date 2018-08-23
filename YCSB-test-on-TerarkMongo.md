@@ -1,7 +1,7 @@
-[[中文 |使用 YCSB 测试 Mongo on TerarkDB ]]
+[[中文 |使用 YCSB 测试 TerarkMongo ]]
 
-### 1. Download Mongo on TerarkDB
-Now we provide a static compiled MongoDB, named Mongo on TerarkDB, please download it first:
+### 1. Download TerarkMongo
+Now we provide a static compiled MongoDB, named TerarkMongo, please download it first:
 
 [mongod-Linux-x86_64-g++-4.8.tar.bz2](http://terark-downloads.oss-cn-qingdao.aliyuncs.com/mongo_rocksdb/r3.2.13/mongod-Linux-x86_64-g%2B%2B-4.8.tar.xz)
 

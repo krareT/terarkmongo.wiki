@@ -1,7 +1,7 @@
 ## 1. Introduction
-Mongo on TerarkDB is a MongoDB distribution that uses TerarkDB as its storage engine via MongoRocks.
+TerarkMongo is a MongoDB distribution that uses TerarkDB as its storage engine via MongoRocks.
 
-You need to follow the steps below to use Mongo on TerarkDB.
+You need to follow the steps below to use TerarkMongo.
 
 - Download our TerarkDB Dynamic Library
 - Setup several environments

@@ -4,8 +4,8 @@
 ```bash
 # install compression libraries (zlib, bzip2, snappy):
 sudo apt-get install zlib1g-dev libbz2-dev libsnappy-dev
-git clone https://github.com/Terark/mongo-on-terarkdb.git
-cd mongo-on-terarkdb
+git clone https://github.com/Terark/terarkmongo.git
+cd terarkmongo
 git submodule init
 git submodule update --recursive
 ```
@@ -13,7 +13,7 @@ git submodule update --recursive
 ## Compile RocksDB
 - Better shared_lib, if static_lib, need -fPIC
 ```bash
-cd mongo-on-terarkdb/rocksdb
+cd terarkmongo/rocksdb
 make shared_lib DEBUG_LEVEL=0
 ```
 ## Download Dependencies
